@@ -14,6 +14,10 @@ lists one plugin whose source is the repository root, and every skill lives unde
   [zellij](https://zellij.dev) plugin: starting a throwaway session under a pty, loading
   the plugin from a layout, sending keys, and asserting on rendered cells rather than on
   stripped text.
+- **`herdr-plugin-testing`** fires when you test, debug or automate a
+  [herdr](https://herdr.dev) plugin: isolating a throwaway server from the session you
+  work in, triggering the plugin's keybinding, faking agent states, checking what happens
+  with two clients attached, and recording a demo.
 - **`blog-post-review`** fires when you review a draft blog post before publishing, or
   ask about its title, slug, meta description, social card, or where to submit it. It is
   ordered by what moves traffic for a developer post: title and first screen first,
@@ -52,6 +56,7 @@ Update with `claude plugin marketplace update laperlej-skills`, remove with
   icon.png           1024x1024
 skills/
   zellij-plugin-testing/SKILL.md
+  herdr-plugin-testing/SKILL.md
   blog-post-review/SKILL.md
 README.md
 ```
