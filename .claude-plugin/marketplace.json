@@ -9,15 +9,16 @@
     {
       "name": "laperlej-skills",
       "source": "./",
-      "description": "Agent skills for terminal and plugin development, starting with end-to-end testing of zellij plugins.",
-      "version": "0.1.0",
+      "description": "Agent skills extracted from real projects: end-to-end testing of zellij plugins, and pre-publish review of a technical blog post.",
+      "version": "0.2.0",
       "category": "development",
       "keywords": [
         "skills",
         "zellij",
         "wasm",
         "tui",
-        "testing"
+        "testing",
+        "blogging"
       ]
     }
   ]

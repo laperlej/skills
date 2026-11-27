@@ -1,13 +1,23 @@
 # laperlej/skills
 
-A [Claude Code](https://claude.com/claude-code) plugin marketplace holding reusable agent
-skills extracted from real projects. Each skill is procedural: it tells an agent what to
-do and pairs every rule with the failure it prevents, with a bias toward the silent
-failures where a check passes while proving nothing.
+A [Claude Code](https://claude.com/claude-code) plugin holding agent skills extracted
+from real projects. Each skill is a procedure: it states what to do, and pairs every rule
+with the failure that rule prevents.
 
-The repository is both the marketplace and the plugin: `.claude-plugin/marketplace.json`
+The repository is both the marketplace and the plugin. `.claude-plugin/marketplace.json`
 lists one plugin whose source is the repository root, and every skill lives under
 `skills/`.
+
+## Skills
+
+- **`zellij-plugin-testing`** fires when you test, debug or automate a
+  [zellij](https://zellij.dev) plugin: starting a throwaway session under a pty, loading
+  the plugin from a layout, sending keys, and asserting on rendered cells rather than on
+  stripped text.
+- **`blog-post-review`** fires when you review a draft blog post before publishing, or
+  ask about its title, slug, meta description, social card, or where to submit it. It is
+  ordered by what moves traffic for a developer post: title and first screen first,
+  keyword placement last.
 
 ## Install
 
@@ -16,25 +26,22 @@ claude plugin marketplace add laperlej/skills
 claude plugin install laperlej-skills@laperlej-skills
 ```
 
-The first command registers the marketplace; the second installs the plugin, after which
-its skills load automatically whenever a task matches a skill's description. Update later
-with `claude plugin marketplace update laperlej-skills`, and remove with
+Then restart Claude Code.
+
+## Use
+
+Nothing to invoke. Claude reads each skill's `description` and loads the skill when the
+task matches, so "review this post before I publish it" or "my zellij plugin test passes
+but proves nothing" is enough.
+
+To check what is installed:
+
+```sh
+claude plugin list
+```
+
+Update with `claude plugin marketplace update laperlej-skills`, remove with
 `claude plugin uninstall laperlej-skills@laperlej-skills`.
-
-## Skills
-
-### `zellij-plugin-testing`
-
-End-to-end testing of a [zellij](https://zellij.dev) plugin. A zellij plugin compiles to
-`wasm32-wasip1` and runs inside zellij, so `cargo test` does not link and the only real
-verification is to start a session, load the plugin, send input and read the screen back.
-
-The skill covers starting a throwaway session under a pty, passing plugin configuration
-through a layout file, clearing the one-time permission prompt, routing keys to the plugin
-versus to zellij's own keybinds, and asserting on rendered cell attributes rather than
-stripped text. It defers to [`tui-test`](https://github.com/microsoft/tui-test) for
-terminal driving and tells the agent to install that tool's own skill
-(`tui-test skill --add`) instead of restating its CLI.
 
 ## Layout
 
@@ -42,9 +49,10 @@ terminal driving and tells the agent to install that tool's own skill
 .claude-plugin/
   marketplace.json   marketplace manifest; one plugin, source "./"
   plugin.json        plugin manifest
+  icon.png           1024x1024
 skills/
-  zellij-plugin-testing/
-    SKILL.md
+  zellij-plugin-testing/SKILL.md
+  blog-post-review/SKILL.md
 README.md
 ```
 
