@@ -10,8 +10,12 @@ A zellij plugin runs inside zellij as WebAssembly. It has no host-side entry poi
 `cargo check` against the host target proves nothing about behaviour. The only real
 verification is: start a session, load the plugin, send input, read the screen back.
 
-Use [`tui-test`](https://github.com/microsoft/tui-test) as the terminal driver. Install
-its own skill once and follow it for CLI syntax:
+Use [`tui-test`](https://github.com/microsoft/tui-test) as the terminal driver. It has to
+be on `PATH` first: take the prebuilt binary for your target from
+https://github.com/microsoft/tui-test/releases/tag/0.1.1, not from npm, where
+`@microsoft/tui-test` is the Node bindings and declares no `bin` key.
+
+Install its own skill once and follow it for CLI syntax:
 
 ```sh
 tui-test skill --add
