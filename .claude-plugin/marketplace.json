@@ -9,8 +9,8 @@
     {
       "name": "laperlej-skills",
       "source": "./",
-      "description": "Agent skills extracted from real projects: end-to-end testing of zellij and herdr plugins, README media uploads from the CLI, and pre-publish review of a technical blog post.",
-      "version": "0.4.0",
+      "description": "Agent skills extracted from real projects: end-to-end testing of zellij and herdr plugins, README media uploads from the CLI, pre-publish review of a technical blog post, and writing prose a person can read once and act on.",
+      "version": "0.5.0",
       "category": "development",
       "keywords": [
         "skills",
@@ -20,7 +20,8 @@
         "tui",
         "testing",
         "blogging",
-        "github"
+        "github",
+        "writing"
       ]
     }
   ]

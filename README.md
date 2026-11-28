@@ -26,6 +26,11 @@ lists one plugin whose source is the repository root, and every skill lives unde
   ask about its title, slug, meta description, social card, or where to submit it. It is
   ordered by what moves traffic for a developer post: title and first screen first,
   keyword placement last.
+- **`writing-for-humans`** fires whenever the agent writes prose for a person: commit
+  messages, pull request descriptions, docs, Slack or chat messages, and replies to a
+  request. It names the reader first, puts plain words before identifiers, cuts what the
+  reader won't act on or already knows, and checks long text with a reader who has none
+  of the context.
 
 ## Install
 
@@ -64,6 +69,7 @@ skills/
   github-readme-media/SKILL.md
   github-readme-media/scripts/upload.sh
   blog-post-review/SKILL.md
+  writing-for-humans/SKILL.md
 README.md
 ```
 
