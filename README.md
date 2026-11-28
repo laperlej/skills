@@ -18,6 +18,10 @@ lists one plugin whose source is the repository root, and every skill lives unde
   [herdr](https://herdr.dev) plugin: isolating a throwaway server from the session you
   work in, triggering the plugin's keybinding, faking agent states, checking what happens
   with two clients attached, and recording a demo.
+- **`github-readme-media`** fires when you put a screenshot, GIF or demo video in a
+  GitHub README, issue or PR without a browser. Its `scripts/upload.sh` uploads to the
+  same `user-attachments` storage as the web editor's drag-and-drop, the only place a
+  README video plays inline.
 - **`blog-post-review`** fires when you review a draft blog post before publishing, or
   ask about its title, slug, meta description, social card, or where to submit it. It is
   ordered by what moves traffic for a developer post: title and first screen first,
@@ -57,6 +61,8 @@ Update with `claude plugin marketplace update laperlej-skills`, remove with
 skills/
   zellij-plugin-testing/SKILL.md
   herdr-plugin-testing/SKILL.md
+  github-readme-media/SKILL.md
+  github-readme-media/scripts/upload.sh
   blog-post-review/SKILL.md
 README.md
 ```
